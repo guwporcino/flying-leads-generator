@@ -7,6 +7,8 @@ Workspace para o Claude Code trabalhar nos três repositórios do projeto **Mobi
 - **ReactApp**: o app novo.
 - **Api** (AppAPI): o backend dos dois.
 
+📘 **Guia de uso para o time: [GUIA.md](GUIA.md)**
+
 ## Primeiro uso
 
 ```bash
