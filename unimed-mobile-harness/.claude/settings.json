@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(scripts/status.sh*)",
+      "Bash(scripts/sync.sh*)",
+      "Bash(scripts/bootstrap.sh*)",
+      "Bash(scripts/branch.sh*)",
+      "Bash(scripts/validate.sh*)",
+      "Bash(git -C repos/* status*)",
+      "Bash(git -C repos/* log*)",
+      "Bash(git -C repos/* diff*)",
+      "Bash(git -C repos/* show*)",
+      "Bash(git -C repos/* blame*)",
+      "Bash(git -C repos/* grep*)",
+      "Bash(git -C repos/* rev-parse*)",
+      "Bash(git -C repos/* branch*)",
+      "Bash(git -C repos/* fetch*)",
+      "Read(repos/**)",
+      "Edit(work/**)",
+      "Write(work/**)",
+      "Edit(context/**)"
+    ],
+    "deny": [
+      "Read(.env)",
+      "Read(**/.env)",
+      "Bash(git -C repos/* push --force*)",
+      "Bash(git -C repos/* push -f*)",
+      "Bash(git -C repos/* reset --hard*)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit",
+        "hooks": [
+          { "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard-app-atual.js\"" }
+        ]
+      }
+    ]
+  }
+}

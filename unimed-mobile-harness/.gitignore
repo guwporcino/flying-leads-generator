@@ -1,0 +1,5 @@
+# Clones dos repositórios (cada um tem seu próprio git)
+repos/
+# Credenciais locais
+.env
+.claude/settings.local.json

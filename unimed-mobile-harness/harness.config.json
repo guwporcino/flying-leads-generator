@@ -1,0 +1,36 @@
+{
+  "$comment": "Configuração central do harness multi-repo. Os campos 'commands' e 'stack' são preenchidos pelo /setup após analisar cada repositório.",
+  "org": "unimedcampinas",
+  "project": "Mobile",
+  "reposDir": "repos",
+  "appAtual": "IonicApp",
+  "appNovo": "ReactApp",
+  "branchPrefixes": {
+    "equiparacao": "parity",
+    "correcao": "bugfix",
+    "feature": "feature"
+  },
+  "repos": {
+    "IonicApp": {
+      "url": "https://unimedcampinas@dev.azure.com/unimedcampinas/Mobile/_git/IonicApp",
+      "role": "AppAtual — app em produção (Ionic). Fonte da verdade para equiparação. Somente leitura em tarefas de equiparação.",
+      "defaultBranch": null,
+      "stack": null,
+      "commands": { "install": null, "lint": null, "test": null, "build": null }
+    },
+    "ReactApp": {
+      "url": "https://unimedcampinas@dev.azure.com/unimedcampinas/Mobile/_git/ReactApp",
+      "role": "App novo (React). Destino das equiparações e das novas features.",
+      "defaultBranch": null,
+      "stack": null,
+      "commands": { "install": null, "lint": null, "test": null, "build": null }
+    },
+    "Api": {
+      "url": "https://unimedcampinas@dev.azure.com/unimedcampinas/Mobile/_git/Api",
+      "role": "AppAPI — backend consumido pelos dois apps. Mudanças de contrato precisam ser retrocompatíveis com o AppAtual.",
+      "defaultBranch": null,
+      "stack": null,
+      "commands": { "install": null, "lint": null, "test": null, "build": null }
+    }
+  }
+}
